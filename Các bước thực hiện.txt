@@ -1,0 +1,60 @@
+Quản lý Trường học (Bảng HocSinh)
+
+Bước 1: Chuẩn bị Cơ sở dữ liệu (Database) trên SQL Server
+
+Mở SQL Server Management Studio (SSMS).
+
+Tạo một cơ sở dữ liệu mới tên là TruongHocDB.
+
+Tạo bảng HocSinh gồm các cột: Id (Khóa chính, tự tăng), TenHocSinh, và Email.
+
+Thêm một vài dữ liệu mẫu vào bảng HocSinh trực tiếp trên SQL Server.
+
+Bước 2: Khởi tạo Project và Git
+
+Tạo một project C# Console Application mới (tên project: BtDbFirst).
+
+Khởi tạo Git Repository cho project để theo dõi mã nguồn.
+
+Thực hiện Commit lần 1: "Bước 1: Khởi tạo project C# Console".
+
+Bước 3: Cài đặt thư viện Entity Framework Core
+
+Mở Package Manager Console (hoặc Terminal).
+
+Cài đặt các gói NuGet cần thiết để C# có thể làm việc với SQL Server và chạy lệnh tự sinh code:
+
+Microsoft.EntityFrameworkCore.SqlServer
+
+Microsoft.EntityFrameworkCore.Design
+
+Microsoft.EntityFrameworkCore.Tools
+
+Thực hiện Commit lần 2: "Bước 2: Cài đặt các thư viện EF Core".
+
+Bước 4: Reverse Engineering (Scaffold-DbContext)
+
+Sử dụng công cụ của EF Core để đọc cấu trúc Database đã có và tự động sinh ra code C#.
+
+Chạy câu lệnh Scaffold trong Package Manager Console (hoặc Terminal) với chuỗi kết nối trỏ đến TruongHocDB và chỉ định thư mục đầu ra là Models.
+(Ví dụ lệnh: Scaffold-DbContext "Server=...;Database=TruongHocDB;..." Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models)
+
+EF Core sẽ tự động tạo ra class HocSinh.cs và file cấu hình TruongHocDbContext.cs bên trong thư mục Models.
+
+Thực hiện Commit lần 3: "Bước 3: Chạy lệnh Scaffold tự động sinh code từ CSDL".
+
+Bước 5: Viết code kiểm thử (Test)
+
+Mở file Program.cs.
+
+Viết logic sử dụng TruongHocDbContext vừa được sinh ra để kết nối với cơ sở dữ liệu.
+
+Viết câu lệnh truy vấn lấy toàn bộ danh sách học sinh từ database (db.HocSinhs.ToList()) và in ra màn hình Console để chứng minh project hoạt động thành công.
+
+Thực hiện Commit lần 4: "Bước 4: Code Program.cs để test kết nối CSDL".
+
+Bước 6: Đẩy code lên GitHub
+
+Tạo một repository trống trên GitHub.
+
+Sử dụng lệnh Push để đẩy toàn bộ lịch sử 4 lần commits lên GitHub để nộp bài.
